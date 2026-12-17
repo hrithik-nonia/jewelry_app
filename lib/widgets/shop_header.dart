@@ -56,6 +56,7 @@ class ShopHeader extends StatelessWidget {
             color: Colors.transparent,
             child: InkWell(
               onTap: onSettingsTap,
+              mouseCursor: SystemMouseCursors.click,
               borderRadius: BorderRadius.circular(14),
               splashColor: const Color(0x26D4AF37),
               highlightColor: const Color(0x14D4AF37),

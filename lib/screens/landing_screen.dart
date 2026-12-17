@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 
+// components imports
 import '../widgets/shop_header.dart';
 import '../widgets/notification_scetion.dart';
 import '../widgets/gst_maker_card.dart';
 import '../widgets/khata_card.dart';
+
+// pages imports
+import 'gst_billing_screen.dart';
+import 'khata_screen.dart';
 
 class LandingScreen extends StatefulWidget {
   const LandingScreen({super.key});
@@ -154,7 +159,12 @@ class _LandingScreenState extends State<LandingScreen> {
                     // GST Maker Component
                     GstMakerCard(
                       onTap: () {
-                        _showFeatureSnackBar('GST Maker');
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const GstBillingScreen(),
+                          ),
+                        );
                       },
                     ),
 
@@ -163,7 +173,12 @@ class _LandingScreenState extends State<LandingScreen> {
                     // Khata Component
                     KhataCard(
                       onTap: () {
-                        _showFeatureSnackBar('Khata');
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const KhataScreen(),
+                          ),
+                        );
                       },
                     ),
 

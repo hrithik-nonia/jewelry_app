@@ -34,6 +34,7 @@ class KhataCard extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
+          mouseCursor: SystemMouseCursors.click,
           borderRadius: BorderRadius.circular(22),
           splashColor: const Color(0x22D4AF37),
           child: Padding(

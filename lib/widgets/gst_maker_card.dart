@@ -32,6 +32,7 @@ class GstMakerCard extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
+          mouseCursor: SystemMouseCursors.click,
           borderRadius: BorderRadius.circular(22),
           splashColor: const Color(0x260A0A0E),
           child: Padding(
