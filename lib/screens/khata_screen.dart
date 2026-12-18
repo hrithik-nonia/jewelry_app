@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 // Child Screen imports
-import './child_screens/manual_khata_entry_screen.dart';
 import './child_screens/capture_options_sheet.dart';
+import './child_screens/manual_khata_entry_screen.dart';
 
 // Components imports
 import '../widgets/khata_page_components/khata_customer_component.dart';
@@ -77,7 +77,9 @@ class _KhataScreenState extends State<KhataScreen> {
   // Open Manual Khata Entry Child Screen
   void _openManualEntry() {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const ManualKhataEntryScreen()),
+      MaterialPageRoute<void>(
+        builder: (_) => const ManualEntryScreen(mode: ManualEntryMode.khata),
+      ),
     );
   }
 
@@ -106,20 +108,15 @@ class _KhataScreenState extends State<KhataScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // Capture Bill + Manual Entry
-                Row(
+                // Capture Bill + Manual Entry (Separate Rows)
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(
-                      child: CaptureBillComponent(
-                        onTap: _showCaptureOptionsSheet,
-                      ),
-                    ),
+                    CaptureBillComponent(onTap: _showCaptureOptionsSheet),
 
-                    const SizedBox(width: 12),
+                    const SizedBox(height: 12),
 
-                    Expanded(
-                      child: ManualEntryComponent(onTap: _openManualEntry),
-                    ),
+                    ManualEntryComponent(onTap: _openManualEntry),
                   ],
                 ),
 

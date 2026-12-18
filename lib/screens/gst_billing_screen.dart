@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 // Child Screen Imports
-import './child_screens/manual_khata_entry_screen.dart';
 import './child_screens/capture_options_sheet.dart';
+import './child_screens/manual_khata_entry_screen.dart';
 
 // Component Imports
 import '../widgets/gst_billing_page_components/capture_bill_component.dart';
@@ -60,7 +60,9 @@ class _GstBillingScreenState extends State<GstBillingScreen> {
   // Open Manual GST Entry Screen
   void _openManualEntry() {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const ManualKhataEntryScreen()),
+      MaterialPageRoute<void>(
+        builder: (_) => const ManualEntryScreen(mode: ManualEntryMode.gst),
+      ),
     );
   }
 
