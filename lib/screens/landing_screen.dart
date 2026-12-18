@@ -9,6 +9,7 @@ import '../widgets/khata_card.dart';
 // pages imports
 import 'gst_billing_screen.dart';
 import 'khata_screen.dart';
+import 'settings_screen.dart';
 
 class LandingScreen extends StatefulWidget {
   const LandingScreen({super.key});
@@ -49,41 +50,9 @@ class _LandingScreenState extends State<LandingScreen> {
 
   // Settings Dialog
   void _openSettingsDialog() {
-    showDialog<void>(
-      context: context,
-      builder: (BuildContext dialogContext) {
-        return AlertDialog(
-          backgroundColor: _bgElevated,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-            side: const BorderSide(color: Color(0x4DD4AF37), width: 1),
-          ),
-          title: const Text(
-            'Settings',
-            style: TextStyle(
-              color: Color(0xFFF6E299),
-              fontFamily: 'serif',
-              fontWeight: FontWeight.w600,
-              letterSpacing: 0.5,
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(dialogContext).pop();
-              },
-              style: TextButton.styleFrom(foregroundColor: _goldPrimary),
-              child: const Text(
-                'Close',
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.4,
-                ),
-              ),
-            ),
-          ],
-        );
-      },
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const SettingsScreen()),
     );
   }
 
