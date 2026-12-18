@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../widgets/backup_data_component.dart';
-import '../widgets/gst_detail_component.dart';
-import '../widgets/invoice_settings_component.dart';
-import '../widgets/user_data_component.dart';
+import '../widgets/setting_page_components/backup_data_component.dart';
+import '../widgets/setting_page_components/gst_detail_component.dart';
+import '../widgets/setting_page_components/invoice_settings_component.dart';
+import '../widgets/setting_page_components/user_data_component.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});

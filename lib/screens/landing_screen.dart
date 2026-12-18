@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 // components imports
-import '../widgets/shop_header.dart';
-import '../widgets/notification_scetion.dart';
-import '../widgets/gst_maker_card.dart';
-import '../widgets/khata_card.dart';
+import '../widgets/landing_page_components/shop_header.dart';
+import '../widgets/landing_page_components/notification_scetion.dart';
+import '../widgets/landing_page_components/gst_maker_card.dart';
+import '../widgets/landing_page_components/khata_card.dart';
 
 // pages imports
 import 'gst_billing_screen.dart';
@@ -20,33 +20,32 @@ class LandingScreen extends StatefulWidget {
 
 class _LandingScreenState extends State<LandingScreen> {
   static const Color _bgDeep = Color(0xFF0A0A0E);
-  static const Color _bgElevated = Color(0xFF15141B);
   static const Color _goldPrimary = Color(0xFFD4AF37);
   static const Color _textSecondary = Color(0xFFA7A093);
 
   // Feature Snackbar
-  void _showFeatureSnackBar(String featureName) {
-    final messenger = ScaffoldMessenger.of(context);
+  // void _showFeatureSnackBar(String featureName) {
+  //   final messenger = ScaffoldMessenger.of(context);
 
-    messenger.hideCurrentSnackBar();
+  //   messenger.hideCurrentSnackBar();
 
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(
-          '$featureName selected',
-          style: const TextStyle(
-            color: _bgDeep,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.3,
-          ),
-        ),
-        backgroundColor: _goldPrimary,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        duration: const Duration(seconds: 2),
-      ),
-    );
-  }
+  //   messenger.showSnackBar(
+  //     SnackBar(
+  //       content: Text(
+  //         '$featureName selected',
+  //         style: const TextStyle(
+  //           color: _bgDeep,
+  //           fontWeight: FontWeight.w600,
+  //           letterSpacing: 0.3,
+  //         ),
+  //       ),
+  //       backgroundColor: _goldPrimary,
+  //       behavior: SnackBarBehavior.floating,
+  //       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+  //       duration: const Duration(seconds: 2),
+  //     ),
+  //   );
+  // }
 
   // Settings Dialog
   void _openSettingsDialog() {
