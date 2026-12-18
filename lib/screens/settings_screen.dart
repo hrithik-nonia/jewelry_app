@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 
+// Component imports
 import '../widgets/setting_page_components/backup_data_component.dart';
 import '../widgets/setting_page_components/gst_detail_component.dart';
 import '../widgets/setting_page_components/invoice_settings_component.dart';
 import '../widgets/setting_page_components/user_data_component.dart';
+import '../widgets/common_components/common_app_bar.dart';
+import '../widgets/common_components/common_page_background.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -34,6 +37,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   void initState() {
     super.initState();
+
     _shopNameController = TextEditingController(text: 'Anuja Barman Jewellers');
     _addressController = TextEditingController();
     _contactController = TextEditingController();
@@ -58,6 +62,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _igstController.dispose();
     _invoicePrefixController.dispose();
     _termsController.dispose();
+
     super.dispose();
   }
 
@@ -69,105 +74,97 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: _bgDeep,
-      appBar: AppBar(
-        backgroundColor: _bgDeep,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        leading: IconButton(
-          onPressed: () => Navigator.of(context).maybePop(),
-          icon: const Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: _goldLight,
-            size: 20,
-          ),
-          tooltip: 'Back',
-        ),
-        title: const Text(
-          'Settings',
-          style: TextStyle(
-            color: _goldLight,
-            fontSize: 20,
-            fontFamily: 'serif',
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0.4,
-          ),
-        ),
-        bottom: const PreferredSize(
-          preferredSize: Size.fromHeight(1),
-          child: Divider(height: 1, thickness: 1, color: Color(0x26D4AF37)),
-        ),
-      ),
-      body: SafeArea(
-        child: Form(
-          key: _formKey,
-          child: SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                UserDataComponent(
-                  shopNameController: _shopNameController,
-                  addressController: _addressController,
-                  contactController: _contactController,
-                  emailController: _emailController,
-                ),
-                const SizedBox(height: 24),
-                GstDetailsComponent(
-                  gstinController: _gstinController,
-                  cgstController: _cgstController,
-                  sgstController: _sgstController,
-                  igstController: _igstController,
-                ),
-                const SizedBox(height: 24),
-                InvoiceSettingsComponent(
-                  invoicePrefixController: _invoicePrefixController,
-                  termsController: _termsController,
-                ),
-                const SizedBox(height: 24),
-                BackupDataComponent(onBackup: _backupNow),
-                const SizedBox(height: 28),
-                Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
-                    gradient: const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [_goldLight, _goldPrimary, _goldDeep],
-                    ),
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Color(0x40D4AF37),
-                        blurRadius: 20,
-                        offset: Offset(0, 8),
-                      ),
-                    ],
+
+      // Common Header
+      appBar: const CommonAppBar(title: 'Settings'),
+
+      // Common Background
+      body: CommonPageBackground(
+        child: SafeArea(
+          child: Form(
+            key: _formKey,
+            child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // User Data Component
+                  UserDataComponent(
+                    shopNameController: _shopNameController,
+                    addressController: _addressController,
+                    contactController: _contactController,
+                    emailController: _emailController,
                   ),
-                  child: Material(
-                    color: Colors.transparent,
-                    child: InkWell(
-                      onTap: _saveSettings,
+
+                  const SizedBox(height: 24),
+
+                  // GST Details Component
+                  GstDetailsComponent(
+                    gstinController: _gstinController,
+                    cgstController: _cgstController,
+                    sgstController: _sgstController,
+                    igstController: _igstController,
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  // Invoice Settings Component
+                  InvoiceSettingsComponent(
+                    invoicePrefixController: _invoicePrefixController,
+                    termsController: _termsController,
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  // Backup Data Component
+                  BackupDataComponent(onBackup: _backupNow),
+
+                  const SizedBox(height: 28),
+
+                  // Save Button
+                  Container(
+                    decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(16),
-                      splashColor: const Color(0x260A0A0E),
-                      child: const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 16),
-                        child: Center(
-                          child: Text(
-                            'Save',
-                            style: TextStyle(
-                              color: _bgDeep,
-                              fontSize: 16,
-                              fontFamily: 'serif',
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 0.6,
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [_goldLight, _goldPrimary, _goldDeep],
+                      ),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0x40D4AF37),
+                          blurRadius: 20,
+                          offset: Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        onTap: _saveSettings,
+                        borderRadius: BorderRadius.circular(16),
+                        splashColor: const Color(0x260A0A0E),
+                        child: const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 16),
+                          child: Center(
+                            child: Text(
+                              'Save',
+                              style: TextStyle(
+                                color: _bgDeep,
+                                fontSize: 16,
+                                fontFamily: 'serif',
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 0.6,
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
